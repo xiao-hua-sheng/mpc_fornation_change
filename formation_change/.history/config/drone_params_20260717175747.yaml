@@ -1,0 +1,37 @@
+/**:
+  ros__parameters:
+    drone_id: 1
+    role: follower
+    leader_id: 1
+    takeoff_height: 5.0
+    flight_height: 8.0
+    # ---- 阵型参数 ----
+    formation_type: triangle               # 初始阵型: radial, triangle, v, circle
+    formation_radius: 12.0               # RadialFormation 半径 (m)
+    formation_angle_range: 120.0        # RadialFormation 扇形角度 (度)
+    formation_direction: rear           # RadialFormation 方向: front, rear, both
+    formation_lateral: 12.0              # TriangleFormation 三角形底边半宽 (m)
+    formation_longitudinal: 3.0         # TriangleFormation 顶点到底边的垂直距离 (m)
+    formation_v_angle: 45.0             # VFormation 半张角 (度)
+    formation_v_distance: 12.0           # VFormation 沿射线分布总距离 (m)
+    formation_circle_radius: 12.0       # CircleFormation 圆半径 (m)
+    transition_duration: 2.0            # 阵型切换平滑过渡时间 (s)
+    # ---- MPC 参数 ----
+    mpc_horizon: 10                     # 预测步数
+    mpc_dt: 0.1                         # 离散时间步长 (s)
+    mpc_max_velocity: 5.0               # 最大速度 (m/s)
+    mpc_max_acceleration: 3.0           # 最大加速度 (m/s²)
+    mpc_pos_weight: 10.0                # 位置误差权重
+    mpc_acc_weight: 1.0                 # 加速度惩罚权重
+    mpc_terminal_pos_weight: 20.0       # 终端位置权重
+    mpc_terminal_vel_weight: 10.0       # 终端速度权重
+    mpc_collision_weight: 50.0          # 碰撞惩罚权重
+    mpc_safety_distance: 3.0            # 安全距离 (m)
+    mpc_collision_iters: 3              # 碰撞梯度修正迭代次数
+    # ---- 通用参数 ----
+    max_leader_speed: 50.0                # 长机最大速度 m/s
+    yaw_filter_alpha: 0.6               # 航向低通滤波系数 (0~1)，越大响应越快
+    velocity_filter_alpha: 0.5           # 速度估计低通滤波系数 (0~1)
+    matching_reassign_threshold: 3.0     # 匹配切换阈值 (m)，新匹配需优于旧匹配此距离才切换
+    path_type: hover
+    path_size: 50.0

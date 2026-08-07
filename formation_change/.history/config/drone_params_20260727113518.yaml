@@ -1,0 +1,37 @@
+/**:
+  ros__parameters:
+    drone_id: 1
+    role: follower
+    leader_id: 1
+    takeoff_height: 5.0
+    flight_height: 8.0
+    # ---- 阵型参数 ----
+    formation_type: triangle               # 初始阵型: radial, triangle, v, circle
+    formation_radius: 12.0               # RadialFormation 半径 (m)
+    formation_angle_range: 120.0        # RadialFormation 扇形角度 (度)
+    formation_direction: rear           # RadialFormation 方向: front, rear, both
+    formation_lateral: 12.0              # TriangleFormation 三角形底边半宽 (m)
+    formation_longitudinal: 3.0         # TriangleFormation 顶点到底边的垂直距离 (m)
+    formation_v_angle: 45.0             # VFormation 半张角 (度)
+    formation_v_distance: 12.0           # VFormation 沿射线分布总距离 (m)
+    formation_circle_radius: 12.0       # CircleFormation 圆半径 (m)
+    transition_duration: 2.0            # 阵型切换平滑过渡时间 (s)
+    # ---- MPC 参数 (速度模式) ----
+    # dt=0.05s, horizon=30 → 1.5s 预测视野
+    # QP 规划完整加速→匀速→减速轨迹，输出中段预测速度作为速度指令
+    # v_max 低 → 减小超调幅度；pos_weight 高 → 快速趋近目标
+    mpc_horizon: 30                     # 预测步数（30步，1.5s视野）
+    mpc_dt: 0.05                        # 离散时间步长 (s)
+    mpc_max_velocity: 3.0               # 最大速度 (m/s)
+    mpc_max_acceleration: 4.0           # 最大加速度 (m/s²)，QP 内部约束
+    mpc_pos_weight: 50.0                # 位置误差权重
+    mpc_acc_weight: 0.1                 # 加速度惩罚权重（低 → QP 可自由规划）
+    mpc_vel_weight: 20.0                # 速度代价权重（阻尼用）
+    mpc_terminal_pos_weight: 200.0      # 终端位置权重
+    mpc_terminal_vel_weight: 100.0      # 终端速度权重（确保到达时停下）
+    # ---- 通用参数 ----
+    max_leader_speed: 2.0               # 长机最大速度 m/s
+    yaw_filter_alpha: 0.6               # 航向低通滤波系数 (0~1)
+    velocity_filter_alpha: 0.2           # 速度估计低通滤波系数 (0~1)
+    path_type: hover
+    path_size: 50.0
